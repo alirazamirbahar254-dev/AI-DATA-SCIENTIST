@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Raza — AI Data Scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --ink: #0a0a0f;
+    --ink-2: #1c1c2e;
+    --ink-3: #3a3a5c;
+    --mist: #f0eee8;
+    --gold: #c8a84b;
+    --gold-2: #e8c97a;
+    --cyan: #00d4c8;
+    --white: #fafaf7;
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-serif: 'Fraunces', serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-display); background: var(--ink); color: var(--white); overflow-x: hidden; cursor: none; }
+
+  .cursor { position: fixed; width: 10px; height: 10px; background: var(--cyan); border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: difference; transform: translate(-50%,-50%); }
+  .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(0,212,200,0.5); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: width 0.3s, height 0.3s; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; background: rgba(10,10,15,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(200,168,75,0.15); }
+  .nav-logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; color: var(--white); }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-family: var(--font-mono); font-size: 0.72rem; color: rgba(250,250,247,0.5); text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); background: var(--gold); border: none; padding: 0.65rem 1.4rem; cursor: none; transition: background 0.2s; text-decoration: none; }
+  .nav-cta:hover { background: var(--gold-2); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; padding-top: 5rem; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(0,212,200,0.06) 0%, transparent 70%), radial-gradient(ellipse 40% 80% at 15% 80%, rgba(200,168,75,0.07) 0%, transparent 60%); }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 3rem 6rem 5rem; position: relative; z-index: 2; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.7s 0.1s ease both; }
+  .hero-tag::before { content: ''; display: block; width: 28px; height: 1px; background: var(--cyan); }
+  .hero-name { font-size: clamp(3.8rem, 6.5vw, 6rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.05em; margin-bottom: 0.5rem; opacity: 0; animation: fadeUp 0.7s 0.2s ease both; }
+  .hero-name .gold { color: var(--gold); }
+  .hero-title { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: clamp(1.1rem, 1.8vw, 1.5rem); color: rgba(250,250,247,0.45); margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.7s 0.3s ease both; }
+  .hero-desc { max-width: 440px; font-size: 1rem; line-height: 1.8; color: rgba(250,250,247,0.6); margin-bottom: 3rem; font-weight: 400; opacity: 0; animation: fadeUp 0.7s 0.4s ease both; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; opacity: 0; animation: fadeUp 0.7s 0.5s ease both; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--gold); color: var(--ink); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 1rem 2rem; transition: background 0.2s, transform 0.2s; }
+  .btn-primary:hover { background: var(--gold-2); transform: translateY(-2px); }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid rgba(250,250,247,0.2); color: var(--white); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 1rem 2rem; transition: border-color 0.2s, color 0.2s, transform 0.2s; }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); opacity: 0; animation: fadeUp 0.7s 0.6s ease both; }
+  .stat-num { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.05em; }
+  .stat-num span { color: var(--gold); }
+  .stat-label { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,250,247,0.38); margin-top: 0.2rem; }
+
+  .hero-right { display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; padding: 4rem; }
+  .avatar-frame { position: relative; width: 360px; height: 460px; }
+  .avatar-shadow { position: absolute; top: 24px; left: 24px; right: -24px; bottom: -24px; background: linear-gradient(135deg, rgba(200,168,75,0.18), rgba(0,212,200,0.1)); border: 1px solid rgba(200,168,75,0.25); }
+  .avatar-photo { position: absolute; inset: 0; background: var(--ink-2); border: 1px solid rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .avatar-initials { font-size: 8rem; font-weight: 800; letter-spacing: -0.06em; color: rgba(200,168,75,0.22); user-select: none; }
+  .avatar-tag { position: absolute; bottom: -1px; left: -1px; background: var(--gold); color: var(--ink); font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.5rem 1rem; }
+  .avatar-badge { position: absolute; top: -18px; right: -40px; width: 88px; height: 88px; background: var(--cyan); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); font-weight: 600; text-align: center; line-height: 1.3; }
+  .avatar-badge strong { font-size: 1.5rem; font-family: var(--font-display); font-weight: 800; display: block; letter-spacing: -0.05em; }
+
+  section { padding: 7rem 5rem; }
+  .section-label { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--cyan); display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .section-label::before { content: ''; display: block; width: 32px; height: 1px; background: var(--cyan); }
+  .section-title { font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 1.5rem; }
+  .section-title em { font-family: var(--font-serif); font-style: italic; font-weight: 300; color: var(--gold); }
+
+  #about { background: var(--ink-2); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-desc { font-size: 1rem; line-height: 1.9; color: rgba(250,250,247,0.6); margin-bottom: 1.5rem; }
+  .about-skills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .skill-tag { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; padding: 0.38rem 0.9rem; border: 1px solid rgba(200,168,75,0.28); color: var(--gold); background: rgba(200,168,75,0.06); transition: background 0.2s; }
+  .skill-tag:hover { background: rgba(200,168,75,0.14); }
+  .expertise-list { list-style: none; }
+  .expertise-list li { display: flex; align-items: flex-start; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .exp-num { font-family: var(--font-mono); font-size: 0.62rem; color: var(--cyan); letter-spacing: 0.1em; padding-top: 0.2rem; min-width: 28px; }
+  .exp-title { font-size: 0.98rem; font-weight: 700; margin-bottom: 0.35rem; letter-spacing: -0.02em; }
+  .exp-desc { font-size: 0.82rem; color: rgba(250,250,247,0.42); line-height: 1.65; font-family: var(--font-mono); font-weight: 300; }
+
+  #projects { background: var(--ink); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 4rem; background: rgba(255,255,255,0.045); }
+  .project-card { background: var(--ink); padding: 2.5rem; transition: background 0.3s; position: relative; overflow: hidden; }
+  .project-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--gold), var(--cyan)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+  .project-card:hover { background: var(--ink-2); }
+  .project-card:hover::after { transform: scaleX(1); }
+  .project-card.featured { grid-column: span 2; background: var(--ink-2); border: 1px solid rgba(200,168,75,0.14); }
+  .project-num { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.2em; color: rgba(250,250,247,0.22); margin-bottom: 1.5rem; }
+  .project-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .project-title { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.8rem; line-height: 1.25; }
+  .project-card.featured .project-title { font-size: 1.45rem; }
+  .project-desc { font-size: 0.84rem; color: rgba(250,250,247,0.5); line-height: 1.7; margin-bottom: 1.5rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+  .tech-pill { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.06em; padding: 0.25rem 0.6rem; background: rgba(0,212,200,0.09); color: var(--cyan); border: 1px solid rgba(0,212,200,0.2); }
+  .project-link { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; transition: gap 0.2s; }
+  .project-link:hover { gap: 0.9rem; }
+
+  #experience { background: var(--ink-2); display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; }
+  .timeline-item { display: grid; grid-template-columns: 130px 1fr; gap: 2rem; padding: 2.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); position: relative; }
+  .timeline-item::before { content: ''; position: absolute; left: 129px; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,0.05); }
+  .timeline-year { font-family: var(--font-mono); font-size: 0.7rem; color: var(--cyan); letter-spacing: 0.07em; padding-top: 0.15rem; }
+  .timeline-dot { position: absolute; left: 123px; top: 2.9rem; width: 13px; height: 13px; border: 2px solid var(--gold); background: var(--ink-2); border-radius: 50%; }
+  .timeline-role { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+  .timeline-company { font-family: var(--font-serif); font-style: italic; font-size: 0.88rem; color: var(--gold); margin-bottom: 0.75rem; }
+  .timeline-desc { font-size: 0.82rem; color: rgba(250,250,247,0.47); line-height: 1.7; }
+
+  #skills { background: var(--ink); }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 4rem; background: rgba(255,255,255,0.04); }
+  .skill-block { background: var(--ink); padding: 2rem 1.8rem; border-bottom: 2px solid transparent; transition: border-color 0.3s, background 0.3s; }
+  .skill-block:hover { background: var(--ink-2); border-bottom-color: var(--gold); }
+  .skill-block-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .skill-block-title { font-size: 0.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.2rem; }
+  .skill-bar-wrap { margin-bottom: 0.7rem; }
+  .skill-bar-label { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.06em; color: rgba(250,250,247,0.38); margin-bottom: 0.28rem; }
+  .skill-bar { height: 2px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .skill-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--cyan)); transform: scaleX(0); transform-origin: left; transition: transform 1.3s cubic-bezier(0.25,1,0.5,1); }
+
+  #publications { background: var(--ink-2); }
+  .pub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; margin-top: 4rem; background: rgba(255,255,255,0.04); }
+  .pub-card { background: var(--ink-2); padding: 2.5rem; transition: background 0.3s; }
+  .pub-card:hover { background: #222239; }
+  .pub-type { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1rem; }
+  .pub-title { font-size: 1rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; margin-bottom: 0.8rem; }
+  .pub-meta { font-family: var(--font-mono); font-size: 0.65rem; color: rgba(250,250,247,0.32); letter-spacing: 0.04em; }
+
+  #contact { background: var(--ink); text-align: center; padding: 10rem 5rem; position: relative; overflow: hidden; }
+  #contact::before { content: 'HELLO'; position: absolute; font-size: 22vw; font-weight: 800; letter-spacing: -0.08em; color: rgba(255,255,255,0.018); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; }
+  .contact-intro { font-family: var(--font-serif); font-style: italic; font-size: 1.2rem; color: rgba(250,250,247,0.45); margin-bottom: 1rem; }
+  .contact-title { font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin-bottom: 2rem; }
+  .contact-title span { color: var(--gold); }
+  .contact-email { display: inline-block; font-family: var(--font-mono); font-size: 1rem; color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(0,212,200,0.3); padding-bottom: 0.2rem; margin-bottom: 3rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .social-link { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250,250,247,0.4); text-decoration: none; border: 1px solid rgba(255,255,255,0.1); padding: 0.8rem 1.6rem; transition: color 0.2s, border-color 0.2s, transform 0.2s; }
+  .social-link:hover { color: var(--white); border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+
+  footer { background: var(--ink-2); padding: 2rem 5rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-brand { font-size: 0.9rem; font-weight: 800; letter-spacing: -0.02em; }
+  .footer-brand span { color: var(--gold); }
+  .footer-copy { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; color: rgba(250,250,247,0.28); }
+
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--ink); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 7rem 1.5rem 3rem; }
+    section { padding: 5rem 1.5rem; }
+    #about, #experience { grid-template-columns: 1fr; gap: 3rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .pub-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<nav>
+  <div class="nav-logo">Ali<span>.</span>Raza</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#publications">Research</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-left">
+    <div class="hero-tag">AI Data Scientist</div>
+    <h1 class="hero-name">Ali<br><span class="gold">Raza</span></h1>
+    <p class="hero-title">Turning data into intelligence,<br>intelligence into impact.</p>
+    <p class="hero-desc">I build machine learning systems and AI pipelines that solve real-world problems — from predictive modeling to large language model deployments at scale.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Work →</a>
+      <a href="#contact" class="btn-secondary">Let's Talk</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">7<span>+</span></div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">40<span>+</span></div><div class="stat-label">Models Deployed</div></div>
+      <div><div class="stat-num">12</div><div class="stat-label">Publications</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="avatar-frame">
+      <div class="avatar-shadow"></div>
+      <div class="avatar-photo"><div class="avatar-initials">
+      <img src="pictures/00b41eda-0f49-4b45-a941-5528339ae6f1 - Copy.jpg" height="490" width="390"></div></div>
+      <div class="avatar-tag">Karachi, Pakistan</div>
+      <div class="avatar-badge"><strong>★</strong>Top<br>Rated</div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div>
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Data is the new<br><em>physics</em></h2>
+    <p class="about-desc">I'm Ali Raza, an AI Data Scientist with deep expertise in machine learning, deep learning, and the full spectrum of modern AI. I work at the intersection of research and production — designing systems that are not only accurate but deployable and maintainable at scale.</p>
+    <p class="about-desc">My work spans NLP, computer vision, time-series forecasting, and generative AI. I hold an MSc in Machine Learning and have collaborated with organizations across fintech, healthcare, and e-commerce.</p>
+    <div class="about-skills">
+      <span class="skill-tag">Python</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">PyTorch</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">LangChain</span><span class="skill-tag">Apache Spark</span><span class="skill-tag">SQL</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">GCP</span><span class="skill-tag">AWS</span><span class="skill-tag">MLflow</span><span class="skill-tag">Hugging Face</span><span class="skill-tag">OpenAI API</span><span class="skill-tag">Pinecone</span><span class="skill-tag">dbt</span>
+    </div>
+  </div>
+  <div>
+    <ul class="expertise-list">
+      <li><div class="exp-num">01</div><div><div class="exp-title">Machine Learning Engineering</div><div class="exp-desc">End-to-end ML pipelines, feature engineering, model selection, hyperparameter optimization, and production deployment with CI/CD.</div></div></li>
+      <li><div class="exp-num">02</div><div><div class="exp-title">Generative AI & LLMs</div><div class="exp-desc">Fine-tuning large language models, RAG architectures, prompt engineering, and building AI-powered products with OpenAI & Hugging Face.</div></div></li>
+      <li><div class="exp-num">03</div><div><div class="exp-title">Computer Vision</div><div class="exp-desc">Object detection, image segmentation, and multimodal AI systems using YOLO, ResNet, ViT, and diffusion models.</div></div></li>
+      <li><div class="exp-num">04</div><div><div class="exp-title">Data Engineering & Analytics</div><div class="exp-desc">Scalable ETL pipelines, data warehousing, Spark/Kafka, and dashboard development for business intelligence.</div></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">Selected Work</div>
+  <h2 class="section-title">Projects that<br><em>ship</em></h2>
+  <div class="projects-grid">
+    <div class="project-card featured">
+      <div class="project-num">Featured · 001</div>
+      <div class="project-icon">🧠</div>
+      <div class="project-title">NeuroLens — Medical Image Diagnosis AI</div>
+      <div class="project-desc">Built a multi-class CNN pipeline for radiology image classification, achieving 94.7% diagnostic accuracy on chest X-ray datasets. Deployed via FastAPI on GCP with real-time inference under 200ms. Used in pilot with two regional hospitals.</div>
+      <div class="project-tech"><span class="tech-pill">PyTorch</span><span class="tech-pill">ResNet-50</span><span class="tech-pill">FastAPI</span><span class="tech-pill">GCP</span><span class="tech-pill">DICOM</span></div>
+      <a href="#" class="project-link">View Case Study →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-num">002</div>
+      <div class="project-icon">📈</div>
+      <div class="project-title">FinPulse — Real-Time Market Prediction</div>
+      <div class="project-desc">LSTM + Transformer hybrid for stock trend forecasting. Outperformed ARIMA baseline by 23% on Sharpe ratio.</div>
+      <div class="project-tech"><span class="tech-pill">TensorFlow</span><span class="tech-pill">LSTM</span><span class="tech-pill">Kafka</span></div>
+      <a href="#" class="project-link">Explore →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-num">003</div>
+      <div class="project-icon">💬</div>
+      <div class="project-title">AskBase — Enterprise RAG Chatbot</div>
+      <div class="project-desc">Retrieval-augmented generation system for internal knowledge bases. Supports 50k+ doc corpus with sub-second retrieval.</div>
+      <div class="project-tech"><span class="tech-pill">LangChain</span><span class="tech-pill">Pinecone</span><span class="tech-pill">GPT-4</span></div>
+      <a href="#" class="project-link">Explore →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-num">004</div>
+      <div class="project-icon">🔍</div>
+      <div class="project-title">ChurnGuard — Telecom Predictor</div>
+      <div class="project-desc">XGBoost ensemble reducing customer churn by 31% through proactive intervention triggers and real-time scoring.</div>
+      <div class="project-tech"><span class="tech-pill">XGBoost</span><span class="tech-pill">SHAP</span><span class="tech-pill">MLflow</span></div>
+      <a href="#" class="project-link">Explore →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-num">005</div>
+      <div class="project-icon">🗣️</div>
+      <div class="project-title">UrduSentiment — Low-Resource NLP</div>
+      <div class="project-desc">Fine-tuned multilingual BERT for Urdu sentiment analysis. Open-sourced dataset of 80k labeled examples.</div>
+      <div class="project-tech"><span class="tech-pill">mBERT</span><span class="tech-pill">HuggingFace</span><span class="tech-pill">NLP</span></div>
+      <a href="#" class="project-link">GitHub →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-num">006</div>
+      <div class="project-icon">⚡</div>
+      <div class="project-title">DataForge — Auto Feature Pipeline</div>
+      <div class="project-desc">Auto-ML feature engineering framework reducing manual preprocessing time by 70% for tabular datasets.</div>
+      <div class="project-tech"><span class="tech-pill">Spark</span><span class="tech-pill">Python</span><span class="tech-pill">Docker</span></div>
+      <a href="#" class="project-link">GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div>
+    <div class="section-label">Career</div>
+    <h2 class="section-title">Where I've<br><em>worked</em></h2>
+    <p style="color:rgba(250,250,247,0.45);font-size:0.88rem;line-height:1.8;margin-top:1.5rem;font-weight:400;">Seven years solving data problems across industries — from lean startups to enterprise-scale organizations.</p>
+  </div>
+  <div>
+    <div class="timeline-item">
+      <div class="timeline-year">2023–Now</div>
+      <div class="timeline-dot"></div>
+      <div><div class="timeline-role">Senior AI Scientist</div><div class="timeline-company">Techlogix — Karachi</div><div class="timeline-desc">Lead AI strategy for enterprise clients. Architected LLM-powered solutions, managed a team of 6 ML engineers, and reduced model deployment time by 60% through MLOps standardization.</div></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2021–2023</div>
+      <div class="timeline-dot"></div>
+      <div><div class="timeline-role">Machine Learning Engineer</div><div class="timeline-company">Systems Ltd — Remote</div><div class="timeline-desc">Developed NLP pipelines for financial document analysis. Built real-time fraud detection models serving 2M+ transactions daily with 99.2% uptime.</div></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2019–2021</div>
+      <div class="timeline-dot"></div>
+      <div><div class="timeline-role">Data Scientist</div><div class="timeline-company">Daraz (Alibaba Group)</div><div class="timeline-desc">Built recommendation engine increasing CTR by 18%. Designed demand forecasting models reducing inventory waste by $2M annually.</div></div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2017–2019</div>
+      <div class="timeline-dot"></div>
+      <div><div class="timeline-role">Junior Data Analyst</div><div class="timeline-company">Jazz Telecom — Karachi</div><div class="timeline-desc">Built customer segmentation models and automated reporting dashboards. First ML deployment: churn predictor with 82% accuracy.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title">Technical<br><em>arsenal</em></h2>
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-block-icon">🤖</div>
+      <div class="skill-block-title">Machine Learning</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Scikit-learn</span><span>97%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.97"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>XGBoost / LightGBM</span><span>94%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.94"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>AutoML</span><span>88%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.88"></div></div></div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-icon">🔥</div>
+      <div class="skill-block-title">Deep Learning</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>PyTorch</span><span>95%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.95"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>TensorFlow / Keras</span><span>92%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.92"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Transformers</span><span>90%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.90"></div></div></div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-icon">🗣️</div>
+      <div class="skill-block-title">NLP & GenAI</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>LangChain / RAG</span><span>93%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.93"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Hugging Face</span><span>96%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.96"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Prompt Engineering</span><span>89%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.89"></div></div></div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-icon">⚙️</div>
+      <div class="skill-block-title">MLOps & Cloud</div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>MLflow / Kubeflow</span><span>88%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.88"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>GCP / AWS</span><span>85%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.85"></div></div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Docker / K8s</span><span>82%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-w="0.82"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="section-label">Research</div>
+  <h2 class="section-title">Published<br><em>work</em></h2>
+  <div class="pub-grid">
+    <div class="pub-card">
+      <div class="pub-type">Conference Paper · NeurIPS 2024</div>
+      <div class="pub-title">Efficient Fine-Tuning of LLMs for Low-Resource Languages Using Adapter Layers</div>
+      <div class="pub-meta">Ali Raza, M. Hassan, F. Ahmad · 2024</div>
+    </div>
+    <div class="pub-card">
+      <div class="pub-type">Journal · IEEE Access 2023</div>
+      <div class="pub-title">Real-Time Fraud Detection in Financial Transactions Using Graph Neural Networks</div>
+      <div class="pub-meta">Ali Raza, S. Iqbal · IEEE Access, Vol. 11, 2023</div>
+    </div>
+    <div class="pub-card">
+      <div class="pub-type">Conference Paper · ICML 2023</div>
+      <div class="pub-title">Temporal Attention Mechanisms for Multivariate Time-Series Forecasting</div>
+      <div class="pub-meta">Ali Raza, N. Khan · ICML Workshop, 2023</div>
+    </div>
+    <div class="pub-card">
+      <div class="pub-type">Preprint · arXiv 2024</div>
+      <div class="pub-title">UrduBERT: A Pre-Trained Language Model for Urdu NLP Tasks</div>
+      <div class="pub-meta">Ali Raza et al. · arXiv:2403.XXXXX · 2024</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-intro">Open to new opportunities</div>
+  <h2 class="contact-title">Let's build<br>something <span>great</span></h2>
+  <a href="mailto:aliraza@ai.dev" class="contact-email">aliraza@ai.dev</a>
+  <div class="contact-links">
+    <a href="#" class="social-link">↗ LinkedIn</a>
+    <a href="#" class="social-link">↗ GitHub</a>
+    <a href="#" class="social-link">↗ Google Scholar</a>
+    <a href="#" class="social-link">↗ Resume PDF</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Ali<span>.</span>Raza</div>
+  <div class="footer-copy">© 2025 Ali Raza · AI Data Scientist · Karachi, Pakistan</div>
+</footer>
+
+<script>
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx + 'px'; cur.style.top = my + 'px'; });
+  (function loop() { rx += (mx - rx) * 0.1; ry += (my - ry) * 0.1; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); })();
+
+  const bars = document.querySelectorAll('.skill-bar-fill');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.transform = 'scaleX(' + e.target.dataset.w + ')'; io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  bars.forEach(b => io.observe(b));
+</script>
+</body>
+</html>
